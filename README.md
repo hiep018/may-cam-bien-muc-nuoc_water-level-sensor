@@ -17,8 +17,15 @@ canh-bao-muc-nuoc/
 │   └── 07-phan-mem.md             <- kiến trúc phần mềm: firmware + app
 ├── firmware/esp32-cam-bien-muc-nuoc/
 │   └── esp32-cam-bien-muc-nuoc.ino <- code nạp cho ESP32
-└── app/index.html                 <- app web (đang chạy dữ liệu mẫu)
+├── app/index.html                 <- app web (bản mẫu)
+└── android/                       <- App Android chính thức (Android Studio, Kotlin + Jetpack Compose)
 ```
+
+## Hướng dẫn mở và chạy App Android
+1. Mở **Android Studio**.
+2. Chọn **File -> Open** và trỏ tới thư mục `android` trong repo này.
+3. Chờ Gradle tải thư viện và đồng bộ xong (Sync Now).
+4. Bấm **Run ▶** (Shift + F10) để chạy ứng dụng lên thiết bị thật hoặc máy ảo.
 
 ## Trạng thái hiện tại
 - [x] App chạy được bằng dữ liệu mẫu, có màn hình ghép nối
