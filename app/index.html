@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cảnh báo mực nước</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf1f3;--sf:#fff;--ink:#0f2a33;--mu:#5b7580;--ln:#d3e0e4;--wa:#1f7a8c;--ws:#cfe8ee;--ok:#2e8b57;--wn:#c98300;--wns:#fbefd2;--al:#c8372d;--als:#fbe4e1;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b181d;--sf:#122a31;--ink:#e6f1f3;--mu:#8fabb4;--ln:#234049;--wa:#4fb3c7;--ws:#173d47;--ok:#4cc084;--wn:#e5a93a;--wns:#3a2f12;--al:#ff6b5e;--als:#3d1f1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b181d;--sf:#122a31;--ink:#e6f1f3;--mu:#8fabb4;--ln:#234049;--wa:#4fb3c7;--ws:#173d47;--ok:#4cc084;--wn:#e5a93a;--wns:#3a2f12;--al:#ff6b5e;--als:#3d1f1f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif}
+.app{max-width:560px;margin:0 auto;padding:14px 14px 84px}
+h1{font-size:19px;margin:0}h2{font-size:15px;margin:0 0 10px}
+.sub,.note{color:var(--mu);font-size:13px}.note{font-size:12px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.pill{font-size:12px;padding:2px 9px;border-radius:99px;font-weight:500;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.pill.wn{background:var(--wns);color:var(--wn)}.pill.al{background:var(--al);color:#fff}.pill.mu{background:var(--ln);color:var(--mu)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:8px 14px}
+button.pr{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wa);outline-offset:2px}
+input[type=text],input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+label{font-size:13px;color:var(--mu);display:block;margin-bottom:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>div{flex:1;min-width:100px}
+.ban{display:none;border:2px solid var(--al);background:var(--als);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.ban.on{display:block;animation:p 1.4s infinite}@keyframes p{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--al) 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.ban.on{animation:none}}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.chip{min-width:150px;text-align:left;padding:10px 12px}.chip[aria-pressed=true]{border-color:var(--wa);background:var(--ws)}
+.chip b{display:flex;justify-content:space-between;gap:6px;font-weight:500}
+.top{display:flex;gap:14px;align-items:center}.big{font-size:36px;font-weight:700;line-height:1.1}.big small{font-size:15px;font-weight:400;color:var(--mu)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.meta div{background:var(--bg);border-radius:8px;padding:6px 8px;font-size:13px}.meta span{display:block;color:var(--mu);font-size:11px}
+svg{display:block;max-width:100%}
+.log{list-style:none;margin:0;padding:0}.log li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}.log li:last-child{border:0}.log time{color:var(--mu);font-size:12px;min-width:42px}
+.empty{text-align:center;padding:26px 10px;color:var(--mu)}
+ol{margin:0 0 12px;padding-left:20px;font-size:14px}ol li{margin-bottom:4px}
+code{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:12px 4px;font-size:13px;color:var(--mu)}nav button[aria-current=true]{color:var(--wa);font-weight:700}
+.dev{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--ln)}.dev:last-child{border:0}
+</style></head>
+<body><div class="app">
+<header><div><h1>Cảnh báo mực nước</h1><div class="sub" id="hs"></div></div><span class="pill" id="mode"></span></header>
+<div id="ban" class="ban" role="alert"></div>
+
+<main id="v-st"></main>
+
+<main id="v-lg" hidden><div class="card"><h2>Nhật ký cảnh báo</h2><ul class="log" id="log"></ul></div></main>
+
+<main id="v-dv" hidden>
+ <div class="card"><h2>Ghép thiết bị ESP32</h2>
+  <ol><li>Nạp code vào ESP32 (file <code>esp32-cam-bien-muc-nuoc.ino</code>), cấp nguồn.</li>
+  <li>Mở Serial Monitor: mạch in ra <b>mã ghép nối</b> 6 ký tự, ví dụ <code>A3F9C2</code>.</li>
+  <li>Nhập mã vào đây, đặt tên trạm rồi bấm Ghép.</li></ol>
+  <div class="row"><div><label for="pc">Mã ghép nối</label><input id="pc" type="text" maxlength="6" placeholder="A3F9C2" autocapitalize="characters"></div>
+  <div><label for="pn">Tên trạm</label><input id="pn" type="text" placeholder="Bể chứa A"></div></div>
+  <div class="row" style="margin-top:10px"><button class="pr" id="pair">Ghép thiết bị</button><button id="fake" hidden>Giả lập: ESP32 đã phản hồi</button></div>
+  <p class="note" id="ps" style="margin:8px 0 0"></p></div>
+ <div class="card"><h2>Thiết bị đã ghép</h2><div id="devs"></div></div>
+ <div class="card"><h2>Thông báo trên máy</h2><p class="note" style="margin-top:0">Bật để app kêu và rung khi có báo động (cần để trang đang mở).</p><button id="nt">Bật thông báo</button> <span class="note" id="nts"></span></div>
+ <div class="card"><h2>Nguồn dữ liệu</h2><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" id="dm"> Dùng dữ liệu mẫu (demo) khi chưa có mạch</label>
+  <details style="margin-top:10px"><summary class="note" style="cursor:pointer">Giao thức cho người làm mạch</summary>
+  <p class="note">Broker MQTT. Mạch gửi mỗi 15 phút (và khi bị yêu cầu đọc):<br><code>nuoc/&lt;mã&gt;/data</code> → <code>{"mm":182,"bat":86,"rssi":-72}</code><br>App gửi xuống:<br><code>nuoc/&lt;mã&gt;/cmd</code> → <code>{"cmd":"thr","lo":100,"hi":300}</code>, <code>{"cmd":"mute"}</code>, <code>{"cmd":"read"}</code><br>Mạch trả lời xác nhận ở <code>nuoc/&lt;mã&gt;/ack</code>.</p></details></div>
+</main>
+</div>
+<nav><button data-t="st" aria-current="true">Trạm</button><button data-t="lg">Cảnh báo</button><button data-t="dv">Thiết bị</button></nav>
+
+<script>
+var MAX=400,sel=0,tab="st",demo=true,S=[],LOG=[],pend=null,clock=Date.now(),H15=900000;
+function $(i){return document.getElementById(i)}
+function hhmm(t){var d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function mk(code,name,h,bat,sig){var n=h.length;return{code:code,name:name,h:h.slice(),ts:h.map(function(_,i){return clock-(n-1-i)*H15}),lo:100,hi:300,bat:bat,sig:sig,off:false,acked:false,alerted:null}}
+function seed(){clock=Date.now();S=[mk("A3F9C2","Bể chứa A",[180,182,181,183,182,184,183,182],86,-72),mk("7B21E0","Khu trũng Bình Thạnh",[140,150,170,200,240,270,290,310],64,-91),mk("C04D88","Sông – điểm 2",[120,118,115,110,104,98,92,85],41,-104)];
+ LOG=[{t:clock-45*60000,s:"Khu trũng Bình Thạnh",m:"Nước vượt ngưỡng cao (300 mm) 3 lần đọc liên tiếp.",k:"al"}];S.forEach(function(s){var f=info(s);if(f.k=="al")s.alerted=f.d})}
+function info(s){var h=s.h,n=h.length,l=h.slice(-3);
+ if(l.length==3&&l.every(function(v){return v>s.hi}))return{k:"al",d:"high",t:"Báo động: nước quá cao"};
+ if(l.length==3&&l.every(function(v){return v<s.lo}))return{k:"al",d:"low",t:"Báo động: nước quá thấp"};
+ var c=0,i;for(i=n-1;i>=0&&h[i]>s.hi;i--)c++;if(c)return{k:"wn",t:"Theo dõi: vượt ngưỡng cao "+c+"/3 lần đọc"};
+ c=0;for(i=n-1;i>=0&&h[i]<s.lo;i--)c++;if(c)return{k:"wn",t:"Theo dõi: dưới ngưỡng thấp "+c+"/3 lần đọc"};
+ return{k:"ok",t:"Bình thường"}}
+function pill(s){var f=info(s);if(s.off)return'<span class="pill wn">Mất kết nối</span>';
+ return f.k=="al"?'<span class="pill al">'+(s.acked?"Đã xác nhận":"Báo động")+'</span>':f.k=="wn"?'<span class="pill wn">Theo dõi</span>':'<span class="pill ok">Bình thường</span>'}
+function log(s,m,k){LOG.push({t:clock,s:s.name,m:m,k:k||"in"})}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start();setTimeout(function(){o.stop()},500)}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}}
+function notify(s,t){beep();try{if(window.Notification&&Notification.permission=="granted")new Notification(s.name,{body:t})}catch(e){}}
+function check(s){var f=info(s);
+ if(f.k=="al"&&s.alerted!=f.d){s.alerted=f.d;s.acked=false;log(s,f.t+" ("+s.h[s.h.length-1]+" mm), 3 lần đọc liên tiếp.","al");notify(s,f.t)}
+ if(f.k!="al"&&s.alerted){log(s,"Mực nước đã bình thường lại. Tắt báo động.","ok");s.alerted=null;s.acked=false}}
+// ĐIỂM NỐI VỚI MẠCH: MQTT/WebSocket gọi hàm này mỗi khi nhận gói nuoc/<mã>/data
+function onDeviceMessage(code,m){var s=S.find(function(x){return x.code==code});
+ if(!s){if(pend&&pend.code==code){s=mk(code,pend.name,[],m.bat,m.rssi);S.push(s);sel=S.length-1;log(s,"Đã ghép nối thành công với ESP32 "+code+".","ok");pend=null;$("ps").textContent="Ghép thành công!";$("fake").hidden=true;$("pc").value=$("pn").value=""}else return}
+ s.off=false;s.h.push(m.mm);s.ts.push(m.ts||Date.now());s.bat=m.bat;s.sig=m.rssi;check(s);render()}
+function add(d){var s=S[sel];if(!s)return;clock+=H15;var v=Math.max(0,Math.min(MAX,s.h[s.h.length-1]+d));onDeviceMessage(s.code,{mm:v,bat:s.bat,rssi:s.sig,ts:clock})}
+function chart(s){var h=s.h.slice(-16),W=420,Hc=160,px=30,pt=8,pb=20,cw=W-px-6,ch=Hc-pt-pb,n=h.length;
+ var X=function(i){return px+(n>1?i*cw/(n-1):cw/2)},Y=function(v){return pt+ch-Math.min(v,MAX)/MAX*ch},o="";
+ [0,100,200,300,400].forEach(function(g){o+='<line x1="'+px+'" x2="'+(W-6)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="var(--ln)"/><text x="0" y="'+(Y(g)+4)+'" font-size="10" fill="var(--mu)">'+g+'</text>'});
+ o+='<line x1="'+px+'" x2="'+(W-6)+'" y1="'+Y(s.hi)+'" y2="'+Y(s.hi)+'" stroke="var(--al)" stroke-dasharray="5 3"/><line x1="'+px+'" x2="'+(W-6)+'" y1="'+Y(s.lo)+'" y2="'+Y(s.lo)+'" stroke="var(--wn)" stroke-dasharray="5 3"/>';
+ if(n){o+='<polyline fill="none" stroke="var(--wa)" stroke-width="2.5" stroke-linejoin="round" points="'+h.map(function(v,i){return X(i)+","+Y(v)}).join(" ")+'"/>';
+  h.forEach(function(v,i){o+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.5" fill="'+(v>s.hi||v<s.lo?"var(--al)":"var(--wa)")+'"/>'});
+  var t=s.ts.slice(-16);o+='<text x="'+px+'" y="'+(Hc-4)+'" font-size="10" fill="var(--mu)">'+hhmm(t[0])+'</text><text x="'+(W-6)+'" y="'+(Hc-4)+'" text-anchor="end" font-size="10" fill="var(--mu)">'+hhmm(t[n-1])+'</text>'}
+ return'<svg viewBox="0 0 '+W+' '+Hc+'" role="img" aria-label="Lịch sử mực nước">'+o+'</svg>'}
+function tank(s,v,k){var H=120,t=6,y=function(m){return t+H-Math.min(m,MAX)/MAX*H},c=k=="al"?"var(--al)":k=="wn"?"var(--wn)":"var(--wa)";
+ return'<svg width="70" height="132" viewBox="0 0 70 132" role="img" aria-label="Mực nước"><rect x="8" y="'+t+'" width="36" height="'+H+'" rx="5" fill="var(--bg)" stroke="var(--ln)" stroke-width="2"/><rect x="9" y="'+y(v)+'" width="34" height="'+(t+H-y(v)-1)+'" fill="'+c+'" opacity=".85"/><line x1="4" x2="48" y1="'+y(s.hi)+'" y2="'+y(s.hi)+'" stroke="var(--al)" stroke-width="2" stroke-dasharray="4 2"/><line x1="4" x2="48" y1="'+y(s.lo)+'" y2="'+y(s.lo)+'" stroke="var(--wn)" stroke-width="2" stroke-dasharray="4 2"/><text x="50" y="'+(y(s.hi)+4)+'" font-size="10" fill="var(--al)">'+s.hi+'</text><text x="50" y="'+(y(s.lo)+4)+'" font-size="10" fill="var(--wn)">'+s.lo+'</text></svg>'}
+function render(){
+ $("mode").className="pill "+(demo?"wn":"ok");$("mode").textContent=demo?"Dữ liệu mẫu":"Thiết bị thật";
+ $("hs").textContent=S.length+" trạm"+(demo?" · chưa nối mạch":"");$("dm").checked=demo;
+ ["st","lg","dv"].forEach(function(t){$("v-"+t).hidden=t!=tab});
+ document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.t==tab)});
+ var bad=S.filter(function(s){return info(s).k=="al"&&!s.acked&&!s.off}),b=$("ban");
+ if(bad.length){var x=bad[0],v=x.h[x.h.length-1];b.className="ban on";b.innerHTML='<b>'+x.name+': '+info(x).t.replace("Báo động: ","")+' ('+v+' mm)</b><div class="note" style="margin:4px 0 8px">Còi và đèn tại trạm đang bật.</div><button class="pr" data-ack="'+S.indexOf(x)+'">Xác nhận và tắt còi</button>'}else b.className="ban";
+ // trạm
+ var st=$("v-st");
+ if(!S.length){st.innerHTML='<div class="card empty"><b style="color:var(--ink)">Chưa có thiết bị nào</b><p>Vào tab Thiết bị để ghép ESP32 khi bạn đã có mạch, hoặc bật dữ liệu mẫu để xem thử.</p><button class="pr" data-go="dv">Ghép thiết bị</button></div>'}
+ else{if(sel>=S.length)sel=0;var s=S[sel],f=info(s),v=s.h[s.h.length-1];
+  st.innerHTML='<div class="chips">'+S.map(function(x,i){return'<button class="chip" data-i="'+i+'" aria-pressed="'+(i==sel)+'"><b><span>'+x.name+'</span></b><div style="margin:4px 0">'+pill(x)+'</div><span class="note">'+x.h[x.h.length-1]+' mm</span></button>'}).join("")+'</div>'
+  +'<div class="card"><h2>'+s.name+'</h2><div class="top">'+tank(s,v,f.k)+'<div><div class="big">'+v+' <small>mm</small></div><div class="sub">'+(s.off?"Mất kết nối với trạm, số liệu có thể đã cũ. Kiểm tra pin, WiFi, nguồn.":f.t)+'</div></div></div>'
+  +'<div class="meta"><div><span>Pin</span>'+s.bat+'%</div><div><span>WiFi RSSI</span>'+s.sig+' dBm</div><div><span>Nhận cuối</span>'+hhmm(s.ts[s.ts.length-1])+'</div></div>'
+  +'<div style="margin-top:12px">'+chart(s)+'</div>'
+  +'<div class="row" style="margin-top:10px"><button data-rd>Đọc ngay</button><button data-mute>Tắt còi từ xa</button></div><p class="note" id="cm" style="margin:6px 0 0"></p></div>'
+  +'<div class="card"><h2>Ngưỡng cảnh báo</h2><div class="row"><div><label for="lo">Thấp (mm)</label><input id="lo" type="number" value="'+s.lo+'"></div><div><label for="hi">Cao (mm)</label><input id="hi" type="number" value="'+s.hi+'"></div></div><div class="row" style="margin-top:10px"><button class="pr" data-save>Gửi xuống thiết bị</button></div><p class="note" id="sy" style="margin:6px 0 0">Báo động khi vượt ngưỡng 3 lần đọc liên tiếp để tránh báo giả.</p></div>'
+  +(demo?'<div class="card"><h2>Mô phỏng</h2><div class="row"><button data-d="60">Nước dâng +60</button><button data-d="-60">Nước rút −60</button><button data-d="reset">Bình thường</button><button data-off>Mất kết nối</button></div></div>':'')}
+ // nhật ký
+ $("log").innerHTML=LOG.length?LOG.slice().reverse().map(function(e){return'<li><time>'+hhmm(e.t)+'</time><span><b style="color:'+(e.k=="al"?"var(--al)":e.k=="ok"?"var(--ok)":"var(--ink)")+'">'+e.s+'</b><br>'+e.m+'</span></li>'}).join(""):'<li class="empty" style="display:block">Chưa có cảnh báo nào.</li>';
+ // thiết bị
+ $("devs").innerHTML=S.length?S.map(function(s,i){return'<div class="dev"><div><b style="font-weight:500">'+s.name+'</b><div class="note">Mã '+s.code+'</div></div><div>'+pill(s)+' <button data-un="'+i+'">Bỏ ghép</button></div></div>'}).join(""):'<p class="note" style="margin:0">Chưa ghép thiết bị nào.</p>';
+ $("nts").textContent=window.Notification?(Notification.permission=="granted"?"Đã bật":""):"Trình duyệt không hỗ trợ"}
+function cm(t){var e=$("cm");if(e)e.textContent=t}
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var s=S[sel];
+ if(t.dataset.t){tab=t.dataset.t;render();return}
+ if(t.dataset.go){tab=t.dataset.go;render();return}
+ if(t.dataset.i!==undefined){sel=+t.dataset.i;render();return}
+ if(t.dataset.ack!==undefined){var a=S[+t.dataset.ack];a.acked=true;log(a,"Đã xác nhận, gửi lệnh tắt còi xuống trạm.");render();return}
+ if(t.dataset.un!==undefined){var u=S.splice(+t.dataset.un,1)[0];sel=0;LOG.push({t:Date.now(),s:u.name,m:"Đã bỏ ghép thiết bị "+u.code+".",k:"in"});render();return}
+ if(t.dataset.d){if(t.dataset.d=="reset"){add(0);add(0);add(0);s.h[s.h.length-1]=s.h[s.h.length-2]=s.h[s.h.length-3]=180;check(s);render()}else add(+t.dataset.d);return}
+ if(t.dataset.off!==undefined){s.off=!s.off;if(s.off)log(s,"Mất kết nối: không nhận được 3 lần đọc liên tiếp.","al");render();return}
+ if(t.dataset.rd!==undefined){cm("Đang gửi lệnh đọc…");setTimeout(function(){if(s.off){cm("Trạm không phản hồi.");return}add(0);cm("Đã nhận số liệu mới.")},1000);return}
+ if(t.dataset.mute!==undefined){if(s.off){cm("Trạm mất kết nối, chưa gửi được lệnh.");return}cm("Đang gửi lệnh tắt còi…");setTimeout(function(){s.acked=true;log(s,"Đã tắt còi từ xa.");render();cm("Trạm đã tắt còi.")},1000);return}
+ if(t.dataset.save!==undefined){var lo=+$("lo").value,hi=+$("hi").value;if(s.off){$("sy").textContent="Trạm mất kết nối, chưa gửi được ngưỡng.";return}if(lo>=hi){$("sy").textContent="Ngưỡng thấp phải nhỏ hơn ngưỡng cao.";return}
+  $("sy").textContent="Đang gửi ngưỡng xuống thiết bị…";setTimeout(function(){s.lo=lo;s.hi=hi;log(s,"Thiết bị đã nhận ngưỡng mới: thấp "+lo+", cao "+hi+" mm.");check(s);render();$("sy").textContent="Thiết bị đã xác nhận ngưỡng mới."},1000);return}
+ if(t.id=="pair"){var c=$("pc").value.trim().toUpperCase(),n=$("pn").value.trim()||("Trạm "+(S.length+1));
+  if(!/^[A-F0-9]{6}$/.test(c)){$("ps").textContent="Mã gồm 6 ký tự 0-9 và A-F, xem trong Serial Monitor.";return}
+  if(S.some(function(x){return x.code==c})){$("ps").textContent="Thiết bị này đã được ghép.";return}
+  pend={code:c,name:n};$("ps").textContent="Đang chờ ESP32 mã "+c+" gửi gói dữ liệu đầu tiên…";$("fake").hidden=!demo;return}
+ if(t.id=="fake"&&pend){onDeviceMessage(pend.code,{mm:180,bat:92,rssi:-68});tab="st";render();return}
+ if(t.id=="nt"){try{Notification.requestPermission().then(render)}catch(x){$("nts").textContent="Không bật được trong trình duyệt này"}beep()}
+});
+$("dm").onchange=function(){demo=this.checked;sel=0;pend=null;if(demo)seed();else{S=[];LOG=[]}render()};
+seed();render();
+</script></body></html>
